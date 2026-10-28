@@ -188,10 +188,10 @@ class BaseVersion:
         if not isinstance(__value, type(self)):
             raise ValueError("Invalid type for comparison")
         self._validate(__value)
-        if self._release_tup > __value._release_tup:
-            return False
-        if self._extra_tup > __value._extra_tup:
-            return False
+        if self._release_tup != __value._release_tup:
+            return self._release_tup < __value._release_tup
+        if self._extra_tup != __value._extra_tup:
+            return self._extra_tup < __value._extra_tup
         if self._has_dev_part != __value._has_dev_part:
             return self._has_dev_part
         return self._dev_count <= __value._dev_count
@@ -226,10 +226,10 @@ class BaseVersion:
         if not isinstance(__value, type(self)):
             raise ValueError("Invalid type for comparison")
         self._validate(__value)
-        if self._release_tup < __value._release_tup:
-            return False
-        if self._extra_tup < __value._extra_tup:
-            return False
+        if self._release_tup != __value._release_tup:
+            return self._release_tup > __value._release_tup
+        if self._extra_tup != __value._extra_tup:
+            return self._extra_tup > __value._extra_tup
         if self._has_dev_part != __value._has_dev_part:
             return __value._has_dev_part
         return self._dev_count >= __value._dev_count
